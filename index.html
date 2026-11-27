@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construction Utilities Rental</title>
+<style>
+  :root{
+    --dark:#121512; --dark2:#1c211c; --yellow:#e6a800; --green:#4f9a2a;
+    --light:#f3f3ef; --gray:#8a8f88; --white:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--light);color:#222;line-height:1.6}
+  img{max-width:100%;display:block}
+  a{text-decoration:none;color:inherit}
+  .container{width:min(1100px,92%);margin:auto}
+  section{padding:80px 0}
+  h1,h2,h3{font-family:Impact,"Arial Narrow Bold",Arial,sans-serif;letter-spacing:.5px;line-height:1.1}
+  h2.title{font-size:2.4rem;color:var(--dark);margin-bottom:10px}
+  h2.title span{color:var(--yellow)}
+  .sub{color:#555;max-width:650px;margin-bottom:40px}
+
+  /* Image fallback */
+  .imgbox{background:linear-gradient(135deg,#2a302a,#3b443a);position:relative;overflow:hidden}
+  .imgbox img{width:100%;height:100%;object-fit:cover}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:50;background:rgba(18,21,18,.97);border-bottom:3px solid var(--yellow)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+  .logo{display:flex;align-items:center;gap:10px;color:var(--white);font-family:Impact,Arial,sans-serif;font-size:1.2rem;letter-spacing:1px}
+  .logo small{display:block;color:var(--yellow);font-size:.7rem;letter-spacing:3px}
+  nav ul{list-style:none;display:flex;gap:6px}
+  nav a{color:#ddd;padding:8px 14px;border-radius:4px;font-weight:600;font-size:.95rem}
+  nav a:hover{background:var(--yellow);color:#111}
+  .burger{display:none;background:none;border:2px solid var(--yellow);color:var(--yellow);font-size:1.4rem;padding:2px 10px;border-radius:4px;cursor:pointer}
+
+  /* BUTTONS */
+  .btn{display:inline-block;padding:14px 28px;font-weight:700;border-radius:4px;border:none;cursor:pointer;font-size:1rem;transition:.2s}
+  .btn-y{background:var(--yellow);color:#111}
+  .btn-y:hover{background:#ffc61a;transform:translateY(-2px)}
+  .btn-o{border:2px solid var(--white);color:var(--white);background:transparent}
+  .btn-o:hover{background:var(--white);color:#111}
+
+  /* HOME */
+  #home{background:linear-gradient(rgba(10,12,10,.78),rgba(10,12,10,.88)),url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=70") center/cover,var(--dark);color:var(--white);padding:100px 0}
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .hero h1{font-size:clamp(2.6rem,7vw,5rem);text-transform:uppercase}
+  .hero h1 em{font-style:normal;color:var(--yellow);display:block}
+  .tag{font-size:1.3rem;margin:18px 0 10px;font-weight:600}
+  .tag b{color:#7fd24a}
+  .hero p{color:#ccc;max-width:520px;margin-bottom:28px}
+  .hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-img{height:380px;border-radius:8px;border:3px solid var(--yellow);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+
+  /* ABOUT */
+  #about{background:var(--white)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .about-img{height:420px;border-radius:8px}
+  .card-list{display:grid;gap:16px;margin-top:20px}
+  .info{background:var(--light);border-left:5px solid var(--green);padding:16px 20px;border-radius:4px}
+  .info h3{font-size:1.2rem;margin-bottom:4px;color:var(--dark)}
+  .team{margin-top:50px;background:var(--dark);color:var(--white);padding:30px;border-radius:8px;text-align:center}
+  .team h3{color:var(--yellow);font-size:1.6rem;margin-bottom:6px}
+  .team ul{list-style:none;display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin-top:14px}
+  .team li{background:var(--dark2);padding:10px 20px;border-radius:30px;border:1px solid #333}
+  .team li small{display:block;color:var(--yellow);font-size:.75rem;letter-spacing:1px;text-transform:uppercase}
+
+  /* PRODUCTS */
+  #products{background:var(--light)}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+  .product{background:var(--white);border-radius:8px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.08);display:flex;flex-direction:column}
+  .product .imgbox{height:210px}
+  .pbody{padding:22px;display:flex;flex-direction:column;flex:1}
+  .pbody h3{font-size:1.5rem;color:var(--dark);margin-bottom:8px}
+  .pbody ul{margin:10px 0 10px 20px;font-size:.95rem}
+  .benefit{background:#eef7e8;border-left:4px solid var(--green);padding:8px 12px;font-size:.92rem;margin:8px 0}
+  .price{margin-top:auto;padding-top:14px;font-weight:700;font-size:1.15rem;color:var(--dark)}
+  .price small{display:block;font-weight:400;color:var(--gray);font-size:.78rem}
+  .usp{margin-top:50px;background:var(--yellow);padding:30px;border-radius:8px;text-align:center}
+  .usp h3{font-size:1.8rem;margin-bottom:8px}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:50px}
+  .gallery .imgbox{height:170px;border-radius:6px}
+  .gallery p{font-size:.85rem;color:#555;margin-top:4px;text-align:center}
+
+  /* AD */
+  #ad{background:var(--dark);color:var(--white)}
+  #ad h2.title{color:var(--white)}
+  .ad-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+  .ad-grid img{border-radius:8px;border:3px solid var(--yellow);width:100%;max-width:480px;margin:auto}
+  .ad-grid p{color:#ccc;margin-bottom:16px}
+
+  /* CONTACT */
+  #contact{background:var(--white)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .cinfo p{margin-bottom:14px}
+  .cinfo strong{display:block;color:var(--dark)}
+  .socials{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+  .socials a{background:var(--dark);color:var(--white);padding:8px 16px;border-radius:4px;font-size:.9rem}
+  .socials a:hover{background:var(--green)}
+  form{display:grid;gap:12px}
+  input,textarea{width:100%;padding:12px;border:2px solid #ddd;border-radius:4px;font:inherit}
+  input:focus,textarea:focus{outline:none;border-color:var(--yellow)}
+  .note{font-size:.8rem;color:var(--gray)}
+  #msg{font-weight:600;color:var(--green)}
+  iframe{width:100%;height:220px;border:0;border-radius:6px;margin-top:10px}
+
+  footer{background:#0b0d0b;color:#aaa;text-align:center;padding:24px 10px;font-size:.9rem;border-top:3px solid var(--yellow)}
+
+  /* MOBILE */
+  @media(max-width:850px){
+    .hero,.about-grid,.ad-grid,.contact-grid{grid-template-columns:1fr}
+    .hero-img{height:260px}
+    .about-img{height:280px}
+    .burger{display:block}
+    nav{position:absolute;top:100%;left:0;right:0;background:var(--dark);display:none}
+    nav.open{display:block}
+    nav ul{flex-direction:column;padding:10px 4%}
+    section{padding:60px 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo">
+      <svg width="40" height="40" viewBox="0 0 100 100" aria-label="Logo">
+        <path d="M50 8 A42 42 0 0 1 92 50" fill="none" stroke="#4f9a2a" stroke-width="12"/>
+        <polygon points="92,32 100,56 78,56" fill="#4f9a2a"/>
+        <path d="M50 92 A42 42 0 0 1 8 50" fill="none" stroke="#e6a800" stroke-width="12"/>
+        <polygon points="8,68 0,44 22,44" fill="#e6a800"/>
+        <rect x="36" y="38" width="28" height="24" fill="#ddd"/>
+      </svg>
+      <div>CONSTRUCTION UTILITIES<small>RENTAL</small></div>
+    </a>
+    <button class="burger" id="burger" aria-label="Menu">&#9776;</button>
+    <nav id="nav">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#ad">Advertisement</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- 1. HOME -->
+<section id="home">
+  <div class="container hero">
+    <div>
+      <h1>Construction Utilities <em>Rental</em></h1>
+      <p class="tag">Rent essential construction utilities. Build a more <b>circular</b> future.</p>
+      <p>We rent precast concrete blocks and barriers made from free recycled concrete waste, so your project stays safe, affordable, and sustainable.</p>
+      <div class="btns">
+        <a href="#products" class="btn btn-y">Explore Our Products</a>
+        <a href="#contact" class="btn btn-o">Contact Us</a>
+      </div>
+    </div>
+    <div class="hero-img imgbox">
+      <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=70" alt="Construction site with building materials" onerror="this.style.display='none'">
+    </div>
+  </div>
+</section>
+
+<!-- 2. ABOUT US -->
+<section id="about">
+  <div class="container">
+    <h2 class="title">About <span>Us</span></h2>
+    <p class="sub">Construction Utilities Rental is a proposed engineering-based business by the Engineering Project Team.</p>
+    <div class="about-grid">
+      <div class="about-img imgbox">
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=70" alt="Civil engineering plans and structures" onerror="this.style.display='none'">
+      </div>
+      <div>
+        <div class="card-list">
+          <div class="info"><h3>Background</h3><p>Our business started as an engineering project idea: turning leftover concrete from demolition and construction into useful, reusable precast products that contractors can rent instead of buying.</p></div>
+          <div class="info"><h3>Mission</h3><p>To provide affordable, durable, and eco-friendly construction utilities while reducing concrete waste and promoting a circular economy.</p></div>
+          <div class="info"><h3>Problem We Solve</h3><p>Construction sites produce large amounts of concrete waste, and buying new blocks and barriers for short-term projects is costly. Renting recycled products cuts both waste and expenses.</p></div>
+          <div class="info"><h3>Connection to Engineering & Innovation</h3><p>Our products apply civil engineering principles in material recycling, precast design, load safety, and site management, turning waste into a valuable resource.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="team">
+      <h3>Engineering Project Team</h3>
+      <p>The students behind the idea</p>
+      <ul>
+        <li>Laurence Loygos</li>
+        <li>John Niño Aroy</li>
+        <li>Irvina Karel Lanza</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PRODUCTS -->
+<section id="products">
+  <div class="container">
+    <h2 class="title">Products & <span>Services</span></h2>
+    <p class="sub">Precast blocks and barriers made from free recycled concrete waste, available for rent.</p>
+
+    <div class="grid3">
+      <article class="product">
+        <div class="imgbox"><img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=70" alt="Precast concrete block" onerror="this.style.display='none'"></div>
+        <div class="pbody">
+          <h3>Recycled Precast Hollow Block</h3>
+          <p>Heavy, stackable hollow concrete blocks for temporary walls, site partitions, and storage bays.</p>
+          <ul>
+            <li>Made from recycled concrete waste</li>
+            <li>Stackable and easy to relocate</li>
+            <li>Reusable for many projects</li>
+          </ul>
+          <div class="benefit"><b>Benefit:</b> Quick setup and lower cost than buying new blocks.</div>
+          <div class="price">From ₱150 / block / month <small>Sample estimate only</small></div>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="imgbox"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=800&q=70" alt="Concrete barrier" onerror="this.style.display='none'"></div>
+        <div class="pbody">
+          <h3>Recycled Concrete Barrier</h3>
+          <p>Jersey-type barriers for traffic control, excavation edges, and worker safety zones.</p>
+          <ul>
+            <li>Strong, stable, weather-resistant</li>
+            <li>Lifting holes for easy handling</li>
+            <li>Interlocking design</li>
+          </ul>
+          <div class="benefit"><b>Benefit:</b> Improves site safety without a big upfront purchase.</div>
+          <div class="price">From ₱500 / barrier / month <small>Sample estimate only</small></div>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="imgbox"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=70" alt="Delivery and site support" onerror="this.style.display='none'"></div>
+        <div class="pbody">
+          <h3>Delivery & Pickup Service</h3>
+          <p>We deliver the rented items to your site and collect them when your project is finished.</p>
+          <ul>
+            <li>Scheduled delivery and return</li>
+            <li>Site layout advice</li>
+            <li>Flexible rental duration</li>
+          </ul>
+          <div class="benefit"><b>Benefit:</b> Saves you time, hauling cost, and storage space.</div>
+          <div class="price">Depends on distance <small>Sample: quote on request</small></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="usp">
+      <h3>Our Unique Selling Proposition</h3>
+      <p>The only rental service in the area offering precast blocks and barriers made from <b>free recycled concrete waste</b>: affordable for contractors, better for the environment.</p>
+    </div>
+
+    <div class="gallery">
+      <div><div class="imgbox"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=70" alt="Construction workers" onerror="this.style.display='none'"></div><p>Building construction</p></div>
+      <div><div class="imgbox"><img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=70" alt="Heavy equipment" onerror="this.style.display='none'"></div><p>Heavy equipment on site</p></div>
+      <div><div class="imgbox"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=70" alt="Engineering structure" onerror="this.style.display='none'"></div><p>Civil engineering works</p></div>
+      <div><div class="imgbox"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=600&q=70" alt="Construction materials" onerror="this.style.display='none'"></div><p>Construction materials</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. DIGITAL ADVERTISEMENT -->
+<section id="ad">
+  <div class="container ad-grid">
+    <div>
+      <img src="poster.jpg" alt="Construction Utilities Rental advertisement poster">
+    </div>
+    <div>
+      <h2 class="title">Our Digital <span>Advertisement</span></h2>
+      <p>Rent essential construction utilities. Build a more circular future.</p>
+      <p>Our poster highlights precast blocks and barriers made from free recycled concrete waste, the same products and message you see on this website.</p>
+      <a href="poster.jpg" target="_blank" class="btn btn-y">View Full Poster</a>
+      <a href="#contact" class="btn btn-o">Rent Smarter</a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. CONTACT US -->
+<section id="contact">
+  <div class="container">
+    <h2 class="title">Contact <span>Us</span></h2>
+    <p class="sub">Ask for a quotation or send an inquiry. We'll get back to you as soon as possible.</p>
+    <div class="contact-grid">
+      <div class="cinfo">
+        <p><strong>Owner</strong> Construction Utilities Rental</p>
+        <p><strong>Email</strong> constructionutilities@email.com</p>
+        <p><strong>Phone (sample contact)</strong> +63 936 346 7787</p>
+        <p><strong>Operating Area</strong> Isabel, Leyte, Philippines (proposed)</p>
+        <p><strong>Social Media (sample)</strong></p>
+        <div class="socials">
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=124.38%2C10.89%2C124.48%2C10.97&layer=mapnik&marker=10.9333%2C124.4333" title="Operating area map: Isabel, Leyte"></iframe>
+        <p class="note">Contact details are sample information for this project.</p>
+      </div>
+      <form id="form">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <input type="text" id="subject" placeholder="Subject (e.g. Rental inquiry)">
+        <textarea id="message" rows="6" placeholder="Your message" required></textarea>
+        <button type="submit" class="btn btn-y">Send Inquiry</button>
+        <p id="msg"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Construction Utilities Rental · Engineering Project Team · Made from recycled concrete, built for a circular future.
+</footer>
+
+<script>
+  // Mobile menu
+  var burger = document.getElementById("burger");
+  var nav = document.getElementById("nav");
+  burger.addEventListener("click", function(){ nav.classList.toggle("open"); });
+  nav.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){ nav.classList.remove("open"); });
+  });
+
+  // Inquiry button: opens the visitor's email app with the message filled in
+  document.getElementById("form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var n = document.getElementById("name").value;
+    var em = document.getElementById("email").value;
+    var s = document.getElementById("subject").value || "Rental inquiry";
+    var m = document.getElementById("message").value;
+    var body = "Name: " + n + "\nEmail: " + em + "\n\n" + m;
+    window.location.href = "mailto:constructionutilities@email.com?subject=" +
+      encodeURIComponent(s) + "&body=" + encodeURIComponent(body);
+    document.getElementById("msg").textContent = "Thank you, " + n + "! Opening your email app...";
+  });
+</script>
+</body>
+</html>
